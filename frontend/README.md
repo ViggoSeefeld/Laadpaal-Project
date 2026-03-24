@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # hello-world
+=======
+# laadpaal-project
+>>>>>>> 87304be0620b59b167d72677b6fa52e2b4d73382
 
 ## Project setup
 ```
@@ -19,6 +23,9 @@ npm run build
 ```
 npm run lint
 ```
+<<<<<<< HEAD
 
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
+=======
+>>>>>>> 87304be0620b59b167d72677b6fa52e2b4d73382
