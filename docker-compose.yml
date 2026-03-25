@@ -5,12 +5,12 @@ services:
     container_name: sparky_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: evbox_manager # Dit is de naam uit jouw init.sql!
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     ports:
       - "3307:3306"
     volumes:
-      # Hier koppelen we jouw init.sql direct aan de database
+      # Hier koppelen we de init.sql direct aan de database
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - db_data:/var/lib/mysql
 
@@ -23,10 +23,10 @@ services:
       - "8000:8000"
     environment:
       # De backend krijgt stiekem de inloggegevens van de database
-      - DB_HOST=db
-      - DB_USER=root
-      - DB_PASSWORD=rootpassword
-      - DB_NAME=evbox_manager
+      - DB_HOST=${DB_HOST}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
     depends_on:
       - db
 

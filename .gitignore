@@ -1,0 +1,11 @@
+# Security / Geheimen (ZODAT HACKERS NIET BINNENKOMEN)
+.env
+
+# Frontend (Vue/Node) negeren
+node_modules/
+dist/
+
+# Backend (Python) negeren
+__pycache__/
+*.pyc
+.venv/
