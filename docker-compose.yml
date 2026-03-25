@@ -1,0 +1,45 @@
+services:
+  # 1. De Database
+  db:
+    image: mysql:8.0
+    container_name: sparky_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: evbox_manager # Dit is de naam uit jouw init.sql!
+    ports:
+      - "3307:3306"
+    volumes:
+      # Hier koppelen we jouw init.sql direct aan de database
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db_data:/var/lib/mysql
+
+  # 2. De Python Backend
+  backend:
+    build: ./backend
+    container_name: sparky_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # De backend krijgt stiekem de inloggegevens van de database
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=rootpassword
+      - DB_NAME=evbox_manager
+    depends_on:
+      - db
+
+  # 3. De Vue Frontend
+  frontend:
+    build: ./frontend
+    container_name: sparky_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  # Dit zorgt dat je ingevulde database data niet verdwijnt als Docker stopt
+  db_data:

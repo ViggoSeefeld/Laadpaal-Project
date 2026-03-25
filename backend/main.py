@@ -8,5 +8,5 @@ app = FastAPI()
 # if someone visits the root URL, 
 # the function `root` will be called.
 @app.get("/")
-def root():
-    return {"message": "Hello World"}
+def read_root():
+    return {"status": "De Python Backend draait!"}
