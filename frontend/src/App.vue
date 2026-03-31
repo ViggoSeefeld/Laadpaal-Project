@@ -1,6 +1,15 @@
 <template>
   <img alt="Vue logo" src="./assets/logo.png">
   <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <nav>
+    <!-- Use custom component RouterLink to create links -->
+    <RouterLink to="/home">Go to Home</RouterLink>
+    <RouterLink to="/about">Go to About</RouterLink>
+  </nav>
+  <main>
+    <!-- Render current route component when going to that route url: -->
+    <RouterView />
+  </main>
 </template>
 
 <script>
