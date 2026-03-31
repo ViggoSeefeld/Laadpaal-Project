@@ -1,8 +1,13 @@
 from fastapi import FastAPI, HTTPException
 # Import HTTPException to show readable errors to the Client
+from pydantic import BaseModel
 
 # Use FastAPI to create a new web application instance
 app = FastAPI()
+
+class Item(BaseModel):
+    text: str = None
+    is_done : bool = False
 
 items = []
 
@@ -24,7 +29,8 @@ def read_root():
 
 # Access this endpoint by sending HTTP POST Request to this items path
 @app.post("/items/")
-def create_item(item: str):
+# Instead of "str", add "Item" model (see above for class Item)
+def create_item(item: Item):
     items.append(item)
     return item
 
@@ -53,4 +59,4 @@ def list_items (limit: int = 10): # max 10 indexes of items
 # This times 10: curl -Method POST "http://127.0.0.1:8000/items/?item=apple"
 # curl -Method GET "http://127.0.0.1:8000/items?limit=8": Get back 8 apples from terminal
 
-# curl -Method GET "http://127.0.0.1:8000/items": Use the default value and return all 10 apples
+# curl -Method GET "http://127.0.0.1:8000/items": Use the default value and return all the items you generated
