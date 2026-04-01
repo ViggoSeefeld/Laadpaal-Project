@@ -20,10 +20,10 @@ http://localhost:8080
 
 Volg de onderstaande stappen om de FastAPI-backend op te starten.
 
-1. Ga naar de backend map
+Ga naar de backend map
 cd backend
 
-2. Maak en activeer de virtual environment
+Maak en activeer de virtual environment
 (Alleen nodig de eerste keer)
 python -m venv venv
 
@@ -33,10 +33,10 @@ Windows (PowerShell):
 Mac/Linux:
 source venv/bin/activate
 
-3. Installeer dependencies:
+Installeer dependencies:
 python -m pip install -r requirements.txt
 
-4. Start de FastAPI server
+Start de FastAPI server
 uvicorn main:app --reload
 
 # Code documentatie Richtlijnen
