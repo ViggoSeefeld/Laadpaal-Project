@@ -1,4 +1,4 @@
-## Frontend starten (VueJS)
+# Frontend starten (VueJS)
 
 Volg de onderstaande stappen om de Vue frontend op te starten.
 
@@ -16,7 +16,7 @@ Open de applicatie in je browser
 Vue draait op port 8080:
 http://localhost:8080
 
-## Backend starten (FastAPI met Uvicorn)
+# Backend starten (FastAPI met Uvicorn)
 
 Volg de onderstaande stappen om de FastAPI-backend op te starten.
 
@@ -39,19 +39,19 @@ python -m pip install -r requirements.txt
 4. Start de FastAPI server
 uvicorn main:app --reload
 
-## Code documentatie Richtlijnen
+# Code documentatie Richtlijnen
 
-# Doel
+## Doel
 Om de code zo makkelijk mogelijk voor iedereen te begrijpen, moet alle onduidelijke of complexe code voorzien zijn van comments.
 Dit geld voor zowel frontend als de backend.
 
-# Vereisten per klasse
+## Vereisten per klasse
 Elke klasse moet de volgende informatie hebben:
 - Wat de klasse doet
 - Welke belangrijke gegevens (**input**) de klasse nodig heeft
 - Wat de klasse oplevert via haar methodes (**output**)
 
-# Code kwaliteitchecks
+## Code kwaliteitchecks
 Om de codekwaliteit te waarborgen gebreuken we de volgende plugins:
 - MyPy: controleert typefouten
 - Pylint: controleert codekwaliteit en structuur
