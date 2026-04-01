@@ -5,7 +5,7 @@ import { createWebHistory, createRouter } from 'vue-router'
 import HomeView from '../components/pages/HomeView.vue'
 import AboutView from '../components/pages/AboutView.vue'
 
-// Under here we have the routes array, with 2 route objects in it (home and about)
+// Here we have the routes array, with 2 route objects in it (home and about)
 const routes = [
   { path: '/home', name: 'Home', component: HomeView }, // url, name of route, which view component to render
   { path: '/about', name: 'About', component: AboutView }, // url, name of route, which view component to render
