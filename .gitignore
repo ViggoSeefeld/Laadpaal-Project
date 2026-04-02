@@ -1,11 +1,13 @@
-# Security / Geheimen (ZODAT HACKERS NIET BINNENKOMEN)
+# Negeer lokale configuraties en geheime wachtwoorden
 .env
 
-# Frontend (Vue/Node) negeren
+# Negeer loodzware mappen met externe downloads (wordt lokaal gegenereerd via 'npm install').
 node_modules/
 dist/
 
-# Backend (Python) negeren
+# Negeer de lokale virtuele omgeving met Python-packages (wordt lokaal gegenereerd via 'requirements.txt').
+.venv/
+
+# Negeer tijdelijke cache-bestanden die Python lokaal aanmaakt voor prestaties (systeemafhankelijk).
 __pycache__/
 *.pyc
-.venv/
