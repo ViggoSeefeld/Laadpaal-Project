@@ -1,23 +1,31 @@
 <template>
   <div class="dashboard-metrics-container">
-    <div>
-      <div>{{ energy }} kWh</div>
-      <div>Totale Energie</div>
+    <div class="dashboard-energy">
+      <div class="energy-icon">🔌</div>
+      <div class="energy-value">{{ energy }} kWh</div>
+      <div  class="energy-label">Totale Energie</div>
+      <div class="energy-subtext">Geleverde energie in geselecteerde periode</div>
     </div>
 
-    <div>
-      <div>€ {{ cost }}</div>
-      <div>Totale Kosten</div>
+    <div class="dashboard-energy">
+      <div class="energy-icon">€</div>
+      <div  class="energy-value">{{ cost }}</div>
+      <div class="energy-label">Totale Kosten</div>
+      <div class="energy-subtext">Kosten in geselecteerde periode</div>
     </div>
 
-    <div>
-      <div>{{ sessions }}</div>
-      <div>Sessies</div>
+    <div class="dashboard-session">
+      <div class="session-icon">📈</div>
+      <div class="session-value">{{ sessions }}</div>
+      <div class="session-label">Sessies</div>
+      <div class="session-subtext">Aantal laadbeurten in geselecteerde periode</div>
     </div>
 
-    <div>
-      <div>{{ chargers }}</div>
-      <div>Actieve laadpalen</div>
+    <div class="dashboard-total-active">
+      <div class="total-active-icon">🔋</div>
+      <div class="total-active-value">{{ chargers }}</div>
+      <div class="total-active-label">Actieve laadpalen</div>
+      <div class="total-active-subtext">Momenteel actief</div>
     </div>
   </div>
 </template>

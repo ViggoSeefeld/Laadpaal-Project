@@ -7,17 +7,19 @@
       <span v-if="isAdmin" class="admin-badge">Admin</span>
     </div>
 
-    <div class="nav-links">
-      <router-link
-        v-for="page in pages"
-        :key="page.link"
-        :to="page.link"
-      >
-        {{ page.name }}
-      </router-link>
+    <div>
+      <div class="nav-links">
+        <router-link
+          v-for="page in pages"
+          :key="page.link"
+          :to="page.link"
+        >
+          {{ page.name }}
+        </router-link>
+      </div>
     </div>
 
-    <a href="#" @click.prevent="logout">Log uit</a>
+    <a href="#" class="logout-btn" @click.prevent="logout">Log uit</a>
   </div>
 </template>
 

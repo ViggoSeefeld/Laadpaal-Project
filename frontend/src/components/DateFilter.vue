@@ -2,11 +2,11 @@
   <div class="date-filter-container">
     <label>Periode:</label>
     <input type="date" v-model="start" />
-    <span>t/m</span>
+    <span class="date-filter-separator">t/m</span>
     <input type="date" v-model="end" />
 
-    <button @click="apply">Toepassen</button>
-    <button @click="reset">Reset</button>
+    <button class="date-filter-button" @click="apply">Toepassen</button>
+    <button class="date-filter-reset" @click="reset">Reset</button>
   </div>
 </template>
 
