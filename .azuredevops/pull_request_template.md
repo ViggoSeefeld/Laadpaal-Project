@@ -1,4 +1,5 @@
 ## Definition of Done Checklist Voor De Task
+- [ ] Developer heeft unit tests geschreven voor de nieuwe functionaliteiten en gecontroleerd dat deze succesvol slagen.
 - [ ] Developer heeft gevraagd voor een beoordeling in de WhatsApp groep.
 - [ ] Andere developer heeft de pull request op een juiste manier beoordeeld, om in de feature branch van de bijbehorende Pull Request te testen of dat het echt werkt, door de programma te runnen in JavaFX en de functies uit te voeren.
 - [ ] Andere developer heeft de nieuwe code van de Pull Request grondig doorgelezen, om te checken of dat er nog verbeterpunten te vinden zijn.
