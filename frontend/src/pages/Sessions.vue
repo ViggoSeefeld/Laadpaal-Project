@@ -47,7 +47,7 @@ import DateFilter from '@/components/DateFilter.vue'
 const sessions = ref([])
 
 const fetchSessions = async () => {
-  const res = await fetch('http://localhost:8001/sessions')
+  const res = await fetch('http://localhost:8080/sessions')
   sessions.value = await res.json()
 }
 

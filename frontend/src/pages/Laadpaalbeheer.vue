@@ -90,7 +90,7 @@ const form = ref({})
 const selectedId = ref(null)
 
 const fetchChargers = async () => {
-  const res = await fetch('http://localhost:8001/chargers')
+  const res = await fetch('http://localhost:8080/chargers')
   chargers.value = await res.json()
 }
 
@@ -104,7 +104,7 @@ const counters = computed(() => {
 })
 
 const addCharger = async () => {
-  await fetch('http://localhost:8001/chargers', {
+  await fetch('http://localhost:8080/chargers', {
     method: 'POST',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }
@@ -121,7 +121,7 @@ const edit = (charger) => {
 }
 
 const updateCharger = async () => {
-  await fetch(`http://localhost:8001/chargers/${selectedId.value}`, {
+  await fetch(`http://localhost:8080/chargers/${selectedId.value}`, {
     method: 'PUT',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }

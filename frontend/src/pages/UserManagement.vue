@@ -59,7 +59,7 @@ const showModal = ref(false)
 const form = ref({})
 
 const fetchUsers = async () => {
-  const res = await fetch('http://localhost:8001/users')
+  const res = await fetch('http://localhost:8080/users')
   users.value = await res.json()
 }
 
@@ -70,7 +70,7 @@ const filteredUsers = computed(() =>
 )
 
 const addUser = async () => {
-  await fetch('http://localhost:8001/users', {
+  await fetch('http://localhost:8080/users', {
     method: 'POST',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }

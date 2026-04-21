@@ -63,7 +63,7 @@ const actionType = ref(null)
 const selectedCharger = ref(null)
 
 const fetchChargers = async () => {
-  // const res = await fetch('http://localhost:8001/chargers')
+  // const res = await fetch('http://localhost:8080/chargers')
   // chargers.value = await res.json()
 }
 
@@ -78,7 +78,7 @@ const confirmAction = (type) => {
 }
 
 const executeAction = async () => {
-  await fetch(`http://localhost:8001/toggle/${actionType.value}`, {
+  await fetch(`http://localhost:8080/toggle/${actionType.value}`, {
     method: 'POST'
   })
   showModal.value = false
