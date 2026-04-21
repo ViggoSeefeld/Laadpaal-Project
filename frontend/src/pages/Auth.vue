@@ -68,7 +68,7 @@ const login = async () => {
 }
 
 const register = async () => {
-  await fetch('http://localhost:8081/register', {
+  await fetch('http://localhost:8080/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(registerForm.value)
