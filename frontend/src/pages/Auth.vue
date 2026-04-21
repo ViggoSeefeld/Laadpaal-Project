@@ -9,25 +9,47 @@
     </div>
 
     <!-- LOGIN -->
-    <form v-if="isLogin" @submit.prevent="login">
-      <input v-model="loginForm.email" placeholder="Email" required />
-      <input v-model="loginForm.password" type="password" placeholder="Wachtwoord" required />
-      <button>Log in</button>
+    <form class="form login-form active" v-if="isLogin" @submit.prevent="login">
+      <div class="input-box">
+        <input class="input-field" v-model="loginForm.email" placeholder="Email" required />
+      </div>
+      <div class="input-box">
+        <input class="input-field" v-model="loginForm.password" type="password" placeholder="Wachtwoord" required />
+      </div>
+      <div class="input-box">
+        <button class="btn-submit">Log in</button>
+      </div>
 
-      <p>Geen account? <a href="#" @click.prevent="isLogin=false">Sign up</a></p>
+      <div class="switch-form">
+        <p>Geen account? <a href="#" @click.prevent="isLogin=false">Sign up</a></p>
+      </div>
     </form>
 
     <!-- REGISTER -->
-    <form v-else @submit.prevent="register">
-      <input v-model="registerForm.firstName" placeholder="Naam" required />
-      <input v-model="registerForm.lastName" placeholder="Achternaam" required />
-      <input v-model="registerForm.email" placeholder="Email" required />
-      <input v-model="registerForm.password" type="password" placeholder="Wachtwoord" required />
-      <input v-model="registerForm.confirmPassword" type="password" placeholder="Herhaal wachtwoord" required />
+    <form class="form register-form active" v-else @submit.prevent="register">
+      <div class="input-box">
+        <input class="input-field" v-model="registerForm.firstName" placeholder="Naam" required />
+      </div>
+      <div class="input-box">
+        <input class="input-field" v-model="registerForm.lastName" placeholder="Achternaam" required />
+      </div>
+      <div class="input-box">
+        <input class="input-field" v-model="registerForm.email" placeholder="Email" required />
+      </div>
+      <div class="input-box">
+        <input class="input-field" v-model="registerForm.password" type="password" placeholder="Wachtwoord" required />
+      </div>
+      <div class="input-box">
+        <input class="input-field" v-model="registerForm.confirmPassword" type="password" placeholder="Herhaal wachtwoord" required />
+      </div>
 
-      <button>Sign Up</button>
+      <div class="input-box">
+        <button class="btn-submit">Sign Up</button>
+      </div>
 
-      <p>Al een account? <a href="#" @click.prevent="isLogin=true">Log in</a></p>
+      <div class="switch-form">
+        <p>Al een account? <a href="#" @click.prevent="isLogin=true">Log in</a></p>
+      </div>
     </form>
   </div>
 </template>

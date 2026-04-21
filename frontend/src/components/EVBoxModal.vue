@@ -5,31 +5,34 @@
         <h2>{{ title }}</h2>
         <span class="close" @click="close">&times;</span>
       </div>
-
-      <div v-if="loading">Laden...</div>
-      <div v-else-if="error">Fout bij laden</div>
-
-      <div v-else>
-        <div>
-          <h3>Info</h3>
-          <p>{{ info.locationName }}</p>
-          <p>{{ info.address }}</p>
-          <p>{{ info.softwareVersion }}</p>
-        </div>
-
-        <div v-if="activeSession">
-          <h3>Actieve sessie</h3>
-          <p>{{ activeSession.userName }}</p>
-        </div>
+      <div class="modal-body">
+        <div class="modal-loading" v-if="loading">Laden...</div>
+        <div class="modal-error" style="display: none;" v-else-if="error">Fout bij laden</div>
 
         <div v-else>
-          <em>Geen actieve sessie</em>
-        </div>
+          <div class="info-section">
+            <h3>Info</h3>
+            <p>{{ info.locationName }}</p>
+            <p>{{ info.address }}</p>
+            <p>{{ info.softwareVersion }}</p>
+          </div>
 
-        <div>
-          <h3>Geschiedenis</h3>
-          <div v-for="s in history" :key="s.id" @click="selectSession(s)">
-            {{ s.userName }} - {{ s.totalCost }}
+          <div v-if="activeSession">
+            <div class="info-section active-session">
+              <h3>Actieve sessie</h3>
+              <p>{{ activeSession.userName }}</p>
+            </div>
+          </div>
+
+          <div v-else>
+            <em>Geen actieve sessie</em>
+          </div>
+
+          <div>
+            <h3>Geschiedenis</h3>
+            <div v-for="s in history" :key="s.id" @click="selectSession(s)">
+              {{ s.userName }} - {{ s.totalCost }}
+            </div>
           </div>
         </div>
       </div>

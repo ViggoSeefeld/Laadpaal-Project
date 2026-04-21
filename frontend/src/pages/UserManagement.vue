@@ -4,7 +4,11 @@
     <Sidebar />
 
     <div class="wrapper">
-      <h1>Gebruikersbeheer</h1>
+      <div class="page-header">
+        <div class="header-text">
+          <h1>Gebruikersbeheer</h1>
+        </div>
+      </div>
 
       <input v-model="search" placeholder="Zoeken..." />
 
