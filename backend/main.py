@@ -19,10 +19,10 @@ def read_root():
 
 def get_connection():
     return pymysql.connect(
-        host="127.0.0.1",
-        port=3307,
+        host="db",
+        port=3306,
         user="root",
-        password="yourpassword",  # your MySQL password
+        password="supersecret",  # your MySQL password
         database="evbox_manager",
         cursorclass=pymysql.cursors.DictCursor
     )
