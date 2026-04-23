@@ -54,7 +54,7 @@ const registerForm = ref({
 })
 
 const login = async () => {
-  const res = await fetch('http://localhost:8080/login', {
+  const res = await fetch('http://localhost:8000/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(loginForm.value)
@@ -68,7 +68,7 @@ const login = async () => {
 }
 
 const register = async () => {
-  await fetch('http://localhost:8080/register', {
+  await fetch('http://localhost:8000/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(registerForm.value)
