@@ -37,3 +37,14 @@ def get_users():
 
     connection.close()
     return users
+
+@app.get("/evboxes")
+def get_evboxes():
+    connection = get_connection()
+
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT * FROM evboxes")
+        evboxes = cursor.fetchall()
+
+    connection.close()
+    return evboxes
