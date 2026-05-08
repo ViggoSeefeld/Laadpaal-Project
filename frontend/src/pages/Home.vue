@@ -21,9 +21,9 @@
         <tbody>
           <tr v-for="evbox in evboxes" :key="evbox.id">
             <td>{{ evbox.EVBOXID }}</td>
-            <td>{{ evbox.locationID }}</td>
+            <td>{{ evbox.locationName }}</td>
             <td>{{ evbox.status }}</td>
-            <td>{{ chargeSessions.sessionEnd }}</td>
+            <td>{{ evbox.sessionEnd }}</td>
           </tr>
         </tbody>
       </table>

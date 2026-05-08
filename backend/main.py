@@ -43,7 +43,22 @@ def get_evboxes():
     connection = get_connection()
 
     with connection.cursor() as cursor:
-        cursor.execute("SELECT * FROM evboxes")
+        cursor.execute("""
+            SELECT 
+                evboxes.EVBOXID,
+                EVBOXLocations.locationName,
+                evboxes.status,
+                chargeSessions.sessionEnd
+
+            FROM evboxes
+
+            LEFT JOIN chargeSessions
+                ON evboxes.EVBOXID = chargeSessions.EVBOXID
+
+            LEFT JOIN EVBOXLocations
+                ON evboxes.locationID = EVBOXLocations.locationID
+        """)
+
         evboxes = cursor.fetchall()
 
     connection.close()
