@@ -1,0 +1,50 @@
+[
+  {
+    "id": null,
+    "serial": "1827203",
+    "name": null,
+    "location": null,
+    "status": "Available",
+    "isCharging": false,
+    "isLocked": false,
+    "currentSessionId": null,
+    "hardwareVersion": "0003",
+    "firmwareVersion": "0125",
+    "chassisTemperature": 24,
+    "socketTemperature": 0,
+    "autoStart": true,
+    "remoteStart": false,
+    "ledBrightness": 10,
+    "ledColor": "Green",
+    "phases": [
+      {
+        "voltage": 0,
+        "current": 0,
+        "currentLimit": null,
+        "powerFactor": 0
+      },
+      {
+        "voltage": 0,
+        "current": 0,
+        "currentLimit": null,
+        "powerFactor": 0
+      },
+      {
+        "voltage": 0,
+        "current": 0,
+        "currentLimit": null,
+        "powerFactor": 0
+      }
+    ],
+    "meter": {
+      "type": "Serial",
+      "version": "",
+      "model": "PULS",
+      "serial": "0000000000000000",
+      "mainsFrequency": 0
+    },
+    "createdAt": "2026-05-08T07:16:46.4577203+00:00",
+    "updatedAt": "2026-05-08T07:16:47.2683594+00:00",
+    "power_output": null
+  }
+]
