@@ -1,103 +1,191 @@
+import json
+from pathlib import Path
+from unittest.mock import patch, mock_open, MagicMock
+
 import pytest
-from Logging import Laadpaal
+import requests
+
+from laadpaal_service import (
+    fetch_laadpalen,
+    load_laadpalen_from_database,
+    merge_laadpalen,
+    save_laadpalen_to_database,
+    _record_key
+)
+from Laadpaal import Laadpaal
 
 
-# =========================
-# 1. Test: geldig frame wordt geparsed
-# =========================
-def test_parse_valid_frame():
-    lp = Laadpaal("1", "Leiden", "idle", 0)
+# ---------------------------------------------------
+# Test _record_key
+# ---------------------------------------------------
 
-    # payload = "800121" → bytes: 0x80 0x01 0x21
-    payload_ascii = b"800121"
-    payload_bytes = bytes.fromhex(payload_ascii.decode())
+def test_record_key_with_id():
+    record = {"id": 1, "serial": "ABC123"}
+    assert _record_key(record) == "id:1"
 
-    checksum = sum(payload_bytes) % 256
-    parity = 0
-    for b in payload_bytes:
-        parity ^= b
 
-    frame = (
-        b"\x02"
-        + payload_ascii
-        + f"{checksum:02X}".encode()
-        + f"{parity:02X}".encode()
-        + b"\x03\xff"
+def test_record_key_with_serial():
+    record = {"serial": "ABC123"}
+    assert _record_key(record) == "serial:ABC123"
+
+
+def test_record_key_without_id_or_serial():
+    record = {"name": "charger"}
+    result = _record_key(record)
+
+    assert isinstance(result, str)
+    assert "charger" in result
+
+
+# ---------------------------------------------------
+# Test fetch_laadpalen
+# ---------------------------------------------------
+
+@patch("laadpaal_service.requests.get")
+@patch("laadpaal_service.Laadpaal.from_dict")
+def test_fetch_laadpalen_success(mock_from_dict, mock_get):
+    mock_response = MagicMock()
+    mock_response.json.return_value = [
+        {"id": 1, "serial": "ABC123"}
+    ]
+    mock_response.raise_for_status.return_value = None
+
+    mock_get.return_value = mock_response
+
+    mock_laadpaal = MagicMock()
+    mock_from_dict.return_value = mock_laadpaal
+
+    result = fetch_laadpalen()
+
+    assert len(result) == 1
+    assert result[0] == mock_laadpaal
+
+    mock_get.assert_called_once_with(
+        "http://localhost:5000/api/chargers"
     )
 
-    result = lp._parse_frame(frame)
 
-    assert result["payload"] == payload_bytes
-
-
-# =========================
-# 2. Test: foutieve checksum wordt afgekeurd
-# =========================
-def test_invalid_checksum():
-    lp = Laadpaal("1", "Leiden", "idle", 0)
-
-    frame = b"\x02800121FFFF03\xff"  # verkeerde checksum/parity
-
-    with pytest.raises(ValueError):
-        lp._parse_frame(frame)
-
-
-# =========================
-# 3. Test: packet parsing (adres + data)
-# =========================
-def test_parse_packet():
-    lp = Laadpaal("1", "Leiden", "idle", 0)
-
-    payload_bytes = bytes.fromhex("800121")
-
-    packet = lp._parse_packet(payload_bytes)
-
-    assert packet["destination"] == 0x80
-    assert packet["source"] == 0x01
-    assert packet["data"] == "21"
-
-
-# =========================
-# 4. Test: command parsing
-# =========================
-def test_parse_command():
-    lp = Laadpaal("1", "Leiden", "idle", 0)
-
-    command = lp._parse_command("260102")
-
-    assert command["command"] == 0x26
-    assert command["params"] == "0102"
-
-
-# =========================
-# 5. Test: volledige flow (ontvang_bytes)
-# =========================
-def test_ontvang_bytes_valid_flow(tmp_path):
-    lp = Laadpaal("1", "Leiden", "idle", 0)
-
-    # Zorg dat logbestand tijdelijk is
-    lp._log_file = tmp_path / "test.log"
-
-    payload_ascii = b"800121"
-    payload_bytes = bytes.fromhex(payload_ascii.decode())
-
-    checksum = sum(payload_bytes) % 256
-    parity = 0
-    for b in payload_bytes:
-        parity ^= b
-
-    frame = (
-        b"\x02"
-        + payload_ascii
-        + f"{checksum:02X}".encode()
-        + f"{parity:02X}".encode()
-        + b"\x03\xff"
+@patch("laadpaal_service.requests.get")
+def test_fetch_laadpalen_request_exception(mock_get):
+    mock_get.side_effect = requests.exceptions.RequestException(
+        "Connection error"
     )
 
-    lp.ontvang_bytes(frame)
+    result = fetch_laadpalen()
 
-    history = lp.get_history()
+    assert result == []
 
-    assert len(history) == 1
-    assert history[0]["valid"] is True
-    assert history[0]["parsed"]["command"]["command"] == 0x21
+
+# ---------------------------------------------------
+# Test load_laadpalen_from_database
+# ---------------------------------------------------
+
+@patch("pathlib.Path.exists")
+def test_load_laadpalen_file_not_exists(mock_exists):
+    mock_exists.return_value = False
+
+    result = load_laadpalen_from_database()
+
+    assert result == []
+
+
+@patch("pathlib.Path.open", new_callable=mock_open,
+       read_data='[{"id": 1, "serial": "ABC123"}]')
+@patch("pathlib.Path.exists")
+@patch("laadpaal_service.Laadpaal.from_dict")
+def test_load_laadpalen_success(
+    mock_from_dict,
+    mock_exists,
+    mock_file
+):
+    mock_exists.return_value = True
+
+    mock_laadpaal = MagicMock()
+    mock_from_dict.return_value = mock_laadpaal
+
+    result = load_laadpalen_from_database()
+
+    assert len(result) == 1
+    assert result[0] == mock_laadpaal
+
+
+@patch("pathlib.Path.open", side_effect=json.JSONDecodeError(
+    "msg", "doc", 0))
+@patch("pathlib.Path.exists")
+def test_load_laadpalen_invalid_json(
+    mock_exists,
+    mock_open_file
+):
+    mock_exists.return_value = True
+
+    result = load_laadpalen_from_database()
+
+    assert result == []
+
+
+# ---------------------------------------------------
+# Test merge_laadpalen
+# ---------------------------------------------------
+
+def test_merge_laadpalen_removes_duplicates():
+    paal1 = MagicMock()
+    paal1.to_dict.return_value = {
+        "id": 1,
+        "serial": "ABC123"
+    }
+
+    paal2 = MagicMock()
+    paal2.to_dict.return_value = {
+        "id": 1,
+        "serial": "ABC123"
+    }
+
+    result = merge_laadpalen([paal1], [paal2])
+
+    assert len(result) == 1
+
+
+def test_merge_laadpalen_adds_unique_items():
+    paal1 = MagicMock()
+    paal1.to_dict.return_value = {
+        "id": 1,
+        "serial": "ABC123"
+    }
+
+    paal2 = MagicMock()
+    paal2.to_dict.return_value = {
+        "id": 2,
+        "serial": "XYZ999"
+    }
+
+    result = merge_laadpalen([paal1], [paal2])
+
+    assert len(result) == 2
+
+
+# ---------------------------------------------------
+# Test save_laadpalen_to_database
+# ---------------------------------------------------
+
+@patch("pathlib.Path.mkdir")
+@patch("pathlib.Path.open", new_callable=mock_open)
+@patch("json.dump")
+def test_save_laadpalen_to_database(
+    mock_json_dump,
+    mock_file,
+    mock_mkdir
+):
+    paal = MagicMock()
+    paal.to_dict.return_value = {
+        "id": 1,
+        "serial": "ABC123"
+    }
+
+    save_laadpalen_to_database([paal])
+
+    mock_mkdir.assert_called_once_with(
+        parents=True,
+        exist_ok=True
+    )
+
+    mock_json_dump.assert_called_once()

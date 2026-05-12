@@ -18,6 +18,8 @@ def fetch_laadpalen() -> List[Laadpaal]:
         items = data.get('results', data) if isinstance(data, dict) else data
         items = items if isinstance(items, list) else [items]
         
+        # items = data['results']
+        
         for item in items:
             laadpaal = Laadpaal.from_dict(item)
             laadpalen.append(laadpaal)
@@ -28,42 +30,48 @@ def fetch_laadpalen() -> List[Laadpaal]:
         return []
 
 
+def load_laadpalen_from_database(filename: str = 'laadpalen.json') -> List[Laadpaal]:
+    database_dir = Path(__file__).resolve().parents[2] / 'database'
+    output_file = database_dir / filename
+    if not output_file.exists():
+        return []
+
+    try:
+        with output_file.open('r', encoding='utf-8') as f:
+            records = json.load(f)
+    except (json.JSONDecodeError, OSError) as e:
+        print(f"Warning: could not read existing database file: {e}")
+        return []
+
+    laadpalen = []
+    for record in records:
+        if isinstance(record, dict):
+            laadpalen.append(Laadpaal.from_dict(record))
+    return laadpalen
+
+
+def merge_laadpalen(existing: List[Laadpaal], fetched: List[Laadpaal]) -> List[Laadpaal]:
+    unique_records = {}
+    for paal in existing + fetched:
+        unique_records[paal.serial] = paal
+    return list(unique_records.values())
+
+
 def save_laadpalen_to_database(laadpalen: List[Laadpaal], filename: str = 'laadpalen.json') -> None:
     database_dir = Path(__file__).resolve().parents[2] / 'database'
     database_dir.mkdir(parents=True, exist_ok=True)
     output_file = database_dir / filename
 
-    existing_records = []
-    if output_file.exists():
-        try:
-            with output_file.open('r', encoding='utf-8') as f:
-                existing_records = json.load(f)
-        except (json.JSONDecodeError, OSError) as e:
-            print(f"Warning: could not read existing database file: {e}")
-            existing_records = []
-
-    all_records = existing_records + [paal.to_dict() for paal in laadpalen]
-    unique_records = {}
-
-    def record_key(record: dict):
-        if record.get('id') is not None:
-            return f"id:{record['id']}"
-        if record.get('serial'):
-            return f"serial:{record['serial']}"
-        return json.dumps(record, sort_keys=True)
-
-    for record in all_records:
-        unique_records[record_key(record)] = record
-
-    deduped_records = list(unique_records.values())
     with output_file.open('w', encoding='utf-8') as f:
-        json.dump(deduped_records, f, ensure_ascii=False, indent=2)
+        json.dump([paal.to_dict() for paal in laadpalen], f, ensure_ascii=False, indent=2)
 
-    print(f"Saved {len(deduped_records)} unique Laadpaal instances to {output_file}")
+    print(f"Saved {len(laadpalen)} unique Laadpaal instances to {output_file}")
 
 
 if __name__ == "__main__":
-    laadpalen = fetch_laadpalen()
+    database_laadpalen = load_laadpalen_from_database()
+    localhost_laadpalen = fetch_laadpalen()
+    laadpalen = merge_laadpalen(database_laadpalen, localhost_laadpalen)
     save_laadpalen_to_database(laadpalen)
     for paal in laadpalen:
         print(f"\n=== Laadpaal {paal.serial} ===")
