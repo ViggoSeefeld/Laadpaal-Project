@@ -15,17 +15,17 @@
             <th>Email</th>
             <th>Telefoon</th>
             <th>Pasnummer</th>
-            <th>Status</th>
+            <th>Rol</th>
           </tr>
         </thead>
 
         <tbody>
           <tr v-for="user in filteredUsers" :key="user.id">
-            <td>{{ user.name }}</td>
+            <td>{{ user.firstName }}</td>
             <td>{{ user.email }}</td>
-            <td>{{ user.phone }}</td>
+            <td>{{ user.phonenumber }}</td>
             <td>{{ user.pass }}</td>
-            <td>{{ user.status }}</td>
+            <td>{{ user.role }}</td>
           </tr>
         </tbody>
       </table>
@@ -59,18 +59,18 @@ const showModal = ref(false)
 const form = ref({})
 
 const fetchUsers = async () => {
-  const res = await fetch('http://localhost:8080/users')
+  const res = await fetch('http://localhost:8000/users')
   users.value = await res.json()
 }
 
 const filteredUsers = computed(() =>
   users.value.filter(u =>
-    u.name.toLowerCase().includes(search.value.toLowerCase())
+    u.email?.toLowerCase().includes(search.value.toLowerCase())
   )
 )
 
 const addUser = async () => {
-  await fetch('http://localhost:8080/users', {
+  await fetch('http://localhost:8000/users', {
     method: 'POST',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }

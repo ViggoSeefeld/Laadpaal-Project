@@ -1,0 +1,24 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from project.routes.auth import router as auth_router
+from project.routes.users import router as users_router
+from project.routes.evboxes import router as evboxes_router
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # or ["http://localhost:8082"]
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/")
+def read_root():
+    return {"status": "De Python Backend draait!"}
+
+app.include_router(auth_router)
+app.include_router(users_router)
+app.include_router(evboxes_router)

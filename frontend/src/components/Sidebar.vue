@@ -3,7 +3,7 @@
   <div class="sidebar">
     <div class="user-profile">
       <span>Welkom, </span>
-      <span>{{ user.name }}</span>
+      <span>{{ user.firstName }}</span>
       <span v-if="isAdmin" class="admin-badge">Admin</span>
     </div>
 
@@ -53,12 +53,12 @@ const loadData = async () => {
   }
 
   // // Load pages
-  // const pagesRes = await fetch(`http://localhost:8080/get_user_pages/${decoded.user_id}`)
+  // const pagesRes = await fetch(`http://localhost:8000/get_user_pages/${decoded.user_id}`)
   // const pagesData = await pagesRes.json()
   // pages.value = pagesData.pages
 
   // // Load user
-  // const userRes = await fetch(`http://localhost:8080/get_user_details/${decoded.user_id}`)
+  // const userRes = await fetch(`http://localhost:8000/get_user_details/${decoded.user_id}`)
   // const userData = await userRes.json()
 
   // if (userData.success) {

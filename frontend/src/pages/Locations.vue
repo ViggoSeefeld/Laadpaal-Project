@@ -36,7 +36,7 @@ import Sidebar from '@/components/Sidebar.vue'
 const locations = ref([])
 
 const fetchLocations = async () => {
-  const res = await fetch('http://localhost:8080/locations')
+  const res = await fetch('http://localhost:8000/locations')
   locations.value = await res.json()
 }
 

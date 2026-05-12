@@ -38,7 +38,7 @@ const cost = ref(0);
 const sessions = ref(0);
 const chargers = ref(0);
 
-const API = 'http://localhost:8080';
+const API = 'http://localhost:8000';
 
 async function load(start, end) {
   try {

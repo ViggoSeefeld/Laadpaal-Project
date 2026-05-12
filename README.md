@@ -1,57 +1,83 @@
-# Frontend starten (VueJS)
+# 🚀 Project Setup
 
-Volg de onderstaande stappen om de Vue frontend op te starten.
+## 🐳 Starten met Docker (aanbevolen)
 
-Ga naar de frontend map
+De makkelijkste manier om het project te starten:
+
+1. Maak een .env bestand aan in de root:
+MYSQL_ROOT_PASSWORD=supersecret
+MYSQL_DATABASE=sparky_db
+
+DB_HOST=db
+DB_USER=root
+DB_PASSWORD=supersecret
+DB_NAME=sparky_db
+2. Start het project:
+docker compose up --build
+3. Toegang tot de applicatie:
+Frontend: http://localhost:8080
+Backend: http://localhost:8000
+
+## 🗄️ Verbinden met de database (MySQL Workbench)
+
+Je kunt de database bekijken via MySQL Workbench.
+
+### 🔧 Nieuwe connectie aanmaken
+
+Vul de volgende gegevens in:
+
+Connection Name: sparky-db (of een naam naar keuze)
+Hostname: 127.0.0.1
+Port: 3307
+Username: root
+Password: (gebruik de waarde uit je .env, bijvoorbeeld supersecret)
+
+Klik daarna op Test Connection en vervolgens op OK.
+
+Na het verbinden kun je de database `sparky_db` openen en de tabellen bekijken.
+
+## 🖥️ Handmatig starten (zonder Docker)
+
+Gebruik dit alleen als je Docker niet gebruikt.
+
+Frontend (Vue)
 cd frontend
-
-Installeer dependencies
-(Alleen nodig de eerste keer)
 npm install
-
-Start de development server
 npm run dev
 
-Open de applicatie in je browser
-Vue draait op port 8080:
+Frontend draait op:
 http://localhost:8080
 
-# Backend starten (FastAPI met Uvicorn)
-
-Volg de onderstaande stappen om de FastAPI-backend op te starten.
-
-Ga naar de backend map
+Backend (FastAPI)
 cd backend
-
-Maak en activeer de virtual environment
-(Alleen nodig de eerste keer)
 python -m venv venv
 
-Windows (PowerShell):
+Windows:
+
 .\venv\Scripts\activate
 
 Mac/Linux:
+
 source venv/bin/activate
-
-Installeer dependencies:
-python -m pip install -r requirements.txt
-
-Start de FastAPI server
+pip install -r requirements.txt
 uvicorn main:app --reload
 
-# Code documentatie Richtlijnen
+Backend draait op:
+http://localhost:8000
 
-## Doel
+## Code documentatie Richtlijnen
+
+### Doel
 Om de code zo makkelijk mogelijk voor iedereen te begrijpen, moet alle onduidelijke of complexe code voorzien zijn van comments.
 Dit geld voor zowel frontend als de backend.
 
-## Vereisten per klasse
+### Vereisten per klasse
 Elke klasse moet de volgende informatie hebben:
 - Wat de klasse doet
 - Welke belangrijke gegevens (**input**) de klasse nodig heeft
 - Wat de klasse oplevert via haar methodes (**output**)
 
-## Code kwaliteitchecks
+### Code kwaliteitchecks
 Om de codekwaliteit te waarborgen gebreuken we de volgende plugins:
 - MyPy: controleert typefouten
 - Pylint: controleert codekwaliteit en structuur
