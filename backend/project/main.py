@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from project.routes.auth import router as auth_router
 from project.routes.users import router as users_router
 from project.routes.evboxes import router as evboxes_router
+from project.routes.test_data import router as test_data_router
 
 app = FastAPI()
 
@@ -22,3 +23,10 @@ def read_root():
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(evboxes_router)
+app.include_router(test_data_router)
+
+# --- DIT BLIJFT ALTIJD ONDERAAN STAAN ---
+# Alternative way to run the FastAPI backend (py main.py)
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8080)
