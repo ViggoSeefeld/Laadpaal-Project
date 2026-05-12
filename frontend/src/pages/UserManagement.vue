@@ -76,19 +76,12 @@ const fetchUsers = async () => {
   users.value = await res.json()
 }
 
-// const filteredUsers = computed(() => {
-//   if (!users.value) return []
-//   return users.value.filter(u =>
-//     u.name?.toLowerCase().includes(search.value.toLowerCase())
-//   )
-// })
-
-// TEMPORARY FIX filteredUsers (sorry Roland)
-const filteredUsers = computed(() =>
-  users.value.filter(u =>
-    u.email?.toLowerCase().includes(search.value.toLowerCase())
+const filteredUsers = computed(() => {
+  if (!users.value) return []
+  return users.value.filter(u =>
+    u.firstName?.toLowerCase().includes(search.value.toLowerCase())
   )
-)
+})
 
 // const addUser = async () => {
 //   try {
