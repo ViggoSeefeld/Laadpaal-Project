@@ -44,12 +44,12 @@ const decoded = parseJwt(token)
 const userId = decoded?.user_id
 
 const loadUser = async () => {
-  const res = await fetch(`http://localhost:8080/user/${userId}`)
+  const res = await fetch(`http://localhost:8000/user/${userId}`)
   form.value = await res.json()
 }
 
 const updateUser = async () => {
-  await fetch(`http://localhost:8080/user/${userId}`, {
+  await fetch(`http://localhost:8000/user/${userId}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(form.value)
