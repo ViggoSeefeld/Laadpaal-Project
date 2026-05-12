@@ -7,6 +7,8 @@ dist/
 
 # Negeer de lokale virtuele omgeving met Python-packages (wordt lokaal gegenereerd via 'requirements.txt').
 venv/
+.venv/
+env/
 
 # Negeer tijdelijke cache-bestanden die Python lokaal aanmaakt voor prestaties (systeemafhankelijk).
 __pycache__/
