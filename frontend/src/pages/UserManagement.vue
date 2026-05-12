@@ -72,16 +72,23 @@ const form = ref({ name: '', email: '' })
 // }
 
 const fetchUsers = async () => {
-  const res = await fetch('http://localhost:8000/users')
+  const res = await fetch('http://127.0.0.1:8000/users')
   users.value = await res.json()
 }
 
-const filteredUsers = computed(() => {
-  if (!users.value) return []
-  return users.value.filter(u =>
-    u.name?.toLowerCase().includes(search.value.toLowerCase())
+// const filteredUsers = computed(() => {
+//   if (!users.value) return []
+//   return users.value.filter(u =>
+//     u.name?.toLowerCase().includes(search.value.toLowerCase())
+//   )
+// })
+
+// TEMPORARY FIX filteredUsers (sorry Roland)
+const filteredUsers = computed(() =>
+  users.value.filter(u =>
+    u.email?.toLowerCase().includes(search.value.toLowerCase())
   )
-})
+)
 
 // const addUser = async () => {
 //   try {
@@ -98,7 +105,7 @@ const filteredUsers = computed(() => {
 // }
 
 const addUser = async () => {
-  await fetch('http://localhost:8000/users', {
+  await fetch('http://127.0.0.1:8000/users', {
     method: 'POST',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }
