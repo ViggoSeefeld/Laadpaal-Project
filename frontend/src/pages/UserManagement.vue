@@ -14,16 +14,16 @@
             <th>Email</th>
             <th>Telefoon</th>
             <th>Pasnummer</th>
-            <th>Status</th>
+            <th>Rol</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="user in filteredUsers" :key="user.id">
-            <td>{{ user.name }}</td>
+            <td>{{ user.firstName }}</td>
             <td>{{ user.email }}</td>
-            <td>{{ user.phone }}</td>
+            <td>{{ user.phonenumber }}</td>
             <td>{{ user.pass }}</td>
-            <td>{{ user.status }}</td>
+            <td>{{ user.role }}</td>
           </tr>
         </tbody>
       </table>
