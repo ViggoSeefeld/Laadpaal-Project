@@ -189,3 +189,4 @@ def test_save_laadpalen_to_database(
     )
 
     mock_json_dump.assert_called_once()
+    

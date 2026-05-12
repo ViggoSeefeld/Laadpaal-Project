@@ -25,6 +25,7 @@ def fetch_laadpalen() -> List[Laadpaal]:
             laadpalen.append(laadpaal)
         
         return laadpalen
+    
     except requests.exceptions.RequestException as e:
         print(f"Error fetching data: {e}")
         return []
