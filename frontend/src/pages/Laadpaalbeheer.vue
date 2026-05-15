@@ -91,7 +91,7 @@ const selectedId = ref(null)
 
 const fetchChargers = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8080/get_chargers') // Nieuwe URL
+    const res = await fetch('http://127.0.0.1:8000/get_chargers') // Nieuwe URL
     if (!res.ok) throw new Error("Fout");
     chargers.value = await res.json()
   } catch (error) {
