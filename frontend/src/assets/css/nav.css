@@ -109,3 +109,40 @@ body {
 .logout-btn:hover {
     background-color: #da4343 !important;
 }
+
+/* Styling voor de navigatie items */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: background 0.3s ease;
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+}
+
+.nav-label {
+    font-size: 1rem;
+}
+
+/* De automatische 'Active State' van Vue Router */
+.sidebar a.router-link-active {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-left: 4px solid #fff;
+    font-weight: bold;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Footer styling om logout onderaan te houden */
+.sidebar-footer {
+    margin-top: auto;
+}

@@ -1,36 +1,46 @@
-<!-- src/components/Sidebar.vue -->
 <template>
   <div class="sidebar">
     <div class="user-profile">
-      <span>Welkom, </span>
-      <span>{{ user.firstName }}</span>
-      <span v-if="isAdmin" class="admin-badge">Admin</span>
-    </div>
-
-    <div>
-      <div class="nav-links">
-        <router-link
-          v-for="page in pages"
-          :key="page.link"
-          :to="page.link"
-        >
-          {{ page.name }}
-        </router-link>
+      <div class="user-info">
+        <span>Welkom, </span>
+        <span class="user-name">{{ user.name || 'Gebruiker' }}</span>
       </div>
+      <span v-if="isAdmin" class="user-role-badge">Admin</span>
     </div>
 
-    <a href="#" class="logout-btn" @click.prevent="logout">Log uit</a>
+    <div class="nav-links">
+      <router-link
+        v-for="page in navigationPages"
+        :key="page.path"
+        :to="page.path"
+        class="nav-item"
+      >
+        <span class="nav-icon">{{ page.icon }}</span>
+        <span class="nav-label">{{ page.name }}</span>
+      </router-link>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="#" class="logout-btn" @click.prevent="logout">Log uit</a>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
-const user = ref({})
-const pages = ref([])
+const user = ref({ name: '', role: '' })
 
-const token = localStorage.getItem('user_token')
+// Centrale lijst met alle functies (makkelijk uit te breiden!)
+const navigationPages = [
+  { name: 'Dashboard', path: '/', icon: '📊' },
+  { name: 'Gebruikers', path: '/usermanagement', icon: '👥' },
+  { name: 'Laadpalen', path: '/laadpaalbeheer', icon: '🔌' },
+  { name: 'Sessies', path: '/sessies', icon: '⏱️' },
+  { name: 'Locaties', path: '/locaties', icon: '📍' }
+]
 
+// Helper functie om JWT te lezen (voor de gebruikersnaam)
 function parseJwt(token) {
   try {
     return JSON.parse(atob(token.split('.')[1]))
@@ -39,37 +49,27 @@ function parseJwt(token) {
   }
 }
 
-const decoded = parseJwt(token)
-
 const isAdmin = computed(() =>
   user.value.role?.toLowerCase() === 'admin'
 )
 
-const loadData = async () => {
-  if (!decoded?.user_id) {
-    localStorage.removeItem('user_token')
-    // window.location.href = '/auth'
-    return
+const loadUserData = () => {
+  const token = localStorage.getItem('user_token')
+  if (token) {
+    const decoded = parseJwt(token)
+    if (decoded) {
+      // Hier kun je eventueel nog een fetch doen naar je backend
+      // Voor nu vullen we de naam uit het token (als die erin staat)
+      user.value.name = decoded.sub || 'Gebruiker' 
+      user.value.role = decoded.role || 'user'
+    }
   }
-
-  // // Load pages
-  // const pagesRes = await fetch(`http://localhost:8000/get_user_pages/${decoded.user_id}`)
-  // const pagesData = await pagesRes.json()
-  // pages.value = pagesData.pages
-
-  // // Load user
-  // const userRes = await fetch(`http://localhost:8000/get_user_details/${decoded.user_id}`)
-  // const userData = await userRes.json()
-
-  // if (userData.success) {
-  //   user.value = userData.user
-  // }
 }
 
 const logout = () => {
   localStorage.removeItem('user_token')
-  // window.location.href = '/auth'
+  window.location.href = '/auth'
 }
 
-onMounted(loadData)
+onMounted(loadUserData)
 </script>

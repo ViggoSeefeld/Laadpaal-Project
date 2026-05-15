@@ -90,8 +90,14 @@ const form = ref({})
 const selectedId = ref(null)
 
 const fetchChargers = async () => {
-  const res = await fetch('http://localhost:8000/chargers')
-  chargers.value = await res.json()
+  try {
+    const res = await fetch('http://127.0.0.1:8080/get_chargers') // Nieuwe URL
+    if (!res.ok) throw new Error("Fout");
+    chargers.value = await res.json()
+  } catch (error) {
+    console.error("Error:", error)
+    chargers.value = [] // Voorkomt de rode error!
+  }
 }
 
 const counters = computed(() => {
