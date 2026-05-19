@@ -38,7 +38,7 @@ const locations = ref([])
 const fetchLocations = async () => {
   try {
     // We roepen de nieuwe Python route aan
-    const res = await fetch('http://127.0.0.1:8000/get_locations')
+    const res = await fetch('http://127.0.0.1:8080/get_locations')
     
     if (!res.ok) {
       throw new Error("Netwerk respons was niet ok");

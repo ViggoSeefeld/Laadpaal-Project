@@ -14,16 +14,16 @@
             <th>Email</th>
             <th>Telefoon</th>
             <th>Pasnummer</th>
-            <th>Rol</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="user in filteredUsers" :key="user.id">
-            <td>{{ user.firstName }}</td>
+            <td>{{ user.name }}</td>
             <td>{{ user.email }}</td>
-            <td>{{ user.phonenumber }}</td>
+            <td>{{ user.phone }}</td>
             <td>{{ user.pass }}</td>
-            <td>{{ user.role }}</td>
+            <td>{{ user.status }}</td>
           </tr>
         </tbody>
       </table>
@@ -58,54 +58,37 @@ const search = ref('')
 const showModal = ref(false)
 const form = ref({ name: '', email: '' })
 
-// FETCH FUNCTIE (Nu met juiste haakjes en URL)
-// const fetchUsers = async () => {
-//   try {
-//     const res = await fetch('http://127.0.0.1:8080/get_users')
-//     if (!res.ok) throw new Error("Server fout");
-//     users.value = await res.json()
-//     console.log("Data opgehaald:", users.value)
-//   } catch (error) {
-//     console.error("Fetch faal:", error)
-//     users.value = [] 
-//   }
-// }
-
 const fetchUsers = async () => {
-  const res = await fetch('http://127.0.0.1:8000/users')
-  users.value = await res.json()
+  try {
+    const res = await fetch('http://127.0.0.1:8080/get_users')
+    if (!res.ok) throw new Error("Server fout")
+    users.value = await res.json()
+    console.log("Data opgehaald:", users.value)
+  } catch (error) {
+    console.error("Fetch faal:", error)
+    users.value = []
+  }
 }
 
 const filteredUsers = computed(() => {
   if (!users.value) return []
   return users.value.filter(u =>
-    u.firstName?.toLowerCase().includes(search.value.toLowerCase())
+    u.name?.toLowerCase().includes(search.value.toLowerCase())
   )
 })
 
-// const addUser = async () => {
-//   try {
-//     await fetch('http://127.0.0.1:8080/get_users', { // Voor nu even naar dezelfde route
-//       method: 'POST',
-//       body: JSON.stringify(form.value),
-//       headers: { 'Content-Type': 'application/json' }
-//     })
-//     showModal.value = false
-//     fetchUsers()
-//   } catch (error) {
-//     console.error("Opslaan mislukt:", error)
-//   }
-// }
-
 const addUser = async () => {
-  await fetch('http://127.0.0.1:8000/users', {
-    method: 'POST',
-    body: JSON.stringify(form.value),
-    headers: { 'Content-Type': 'application/json' }
-  })
-
-  showModal.value = false
-  fetchUsers()
+  try {
+    await fetch('http://127.0.0.1:8080/get_users', {
+      method: 'POST',
+      body: JSON.stringify(form.value),
+      headers: { 'Content-Type': 'application/json' }
+    })
+    showModal.value = false
+    fetchUsers()
+  } catch (error) {
+    console.error("Opslaan mislukt:", error)
+  }
 }
 
 onMounted(fetchUsers)

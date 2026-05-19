@@ -1,4 +1,3 @@
-<!-- src/pages/Home.vue -->
 <template>
   <div>
     <Sidebar />
@@ -9,24 +8,27 @@
       <DateFilter />
       <DashboardMetrics />
 
-      <table>
+      <table v-if="evboxes.length > 0">
         <thead>
           <tr>
             <th>ID</th>
             <th>Locatie</th>
             <th>Status</th>
-            <th>Laatste sessie</th>
-          </tr>
+            <th>Vermogen</th> </tr>
         </thead>
         <tbody>
           <tr v-for="evbox in evboxes" :key="evbox.id">
-            <td>{{ evbox.EVBOXID }}</td>
-            <td>{{ evbox.locationName }}</td>
+            <td>{{ evbox.id }}</td>
+            <td>{{ evbox.locatie }}</td>
             <td>{{ evbox.status }}</td>
-            <td>{{ evbox.sessionEnd }}</td>
+            <td>{{ evbox.vermogen }}</td>
           </tr>
         </tbody>
       </table>
+      
+      <div v-else class="no-data" style="margin-top: 20px; color: gray;">
+        Geen laadpalen gevonden of backend staat uit.
+      </div>
 
       <div class="actions">
         <button @click="confirmAction('on')">Alle laadpalen AAN</button>
@@ -34,7 +36,6 @@
       </div>
     </div>
 
-    <!-- Confirm Modal -->
     <div v-if="showModal" class="modal">
       <div class="modal-content">
         <p>{{ confirmMessage }}</p>
@@ -63,8 +64,15 @@ const actionType = ref(null)
 const selectedCharger = ref(null)
 
 const fetchEVBoxes = async () => {
-  const res = await fetch('http://127.0.0.1:8000/evboxes')
-  evboxes.value = await res.json()
+  try {
+    // Aangepast naar poort 8080 en de juiste backend route /get_chargers
+    const res = await fetch('http://127.0.0.1:8080/get_chargers')
+    if (!res.ok) throw new Error("Server fout bij ophalen laadpalen")
+    evboxes.value = await res.json()
+  } catch (error) {
+    console.error("Fetch faal:", error)
+    evboxes.value = []
+  }
 }
 
 const confirmAction = (type) => {
@@ -78,11 +86,17 @@ const confirmAction = (type) => {
 }
 
 const executeAction = async () => {
-  await fetch(`http://127.0.0.1:8000/toggle/${actionType.value}`, {
-    method: 'POST'
-  })
-  showModal.value = false
-  fetchEVBoxes()
+  try {
+    // Let op: Ik heb poort 8080 toegevoegd, maar check later of deze /toggle/ route echt in je backend staat!
+    await fetch(`http://127.0.0.1:8080/toggle/${actionType.value}`, {
+      method: 'POST'
+    })
+    showModal.value = false
+    fetchEVBoxes()
+  } catch (error) {
+    console.error("Actie mislukt:", error)
+    showModal.value = false
+  }
 }
 
 const closeModal = () => {
