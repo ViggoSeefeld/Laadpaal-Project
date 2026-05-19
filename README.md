@@ -37,7 +37,7 @@ Installeer dependencies:
 python -m pip install -r requirements.txt
 
 Start de FastAPI server
-uvicorn main:app --reload
+uvicorn project.main:app --reload
 
 # Gebruik van een database met MySQL Workbench
 
