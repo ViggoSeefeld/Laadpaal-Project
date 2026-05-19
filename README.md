@@ -39,6 +39,22 @@ python -m pip install -r requirements.txt
 Start de FastAPI server
 uvicorn main:app --reload
 
+# Gebruik van een database met MySQL Workbench
+
+Installeer MySQL Workbench via https://dev.mysql.com/downloads/workbench/
+
+Als je de programma hebt geopend, klik op het "+" symbool naast "MySQL Connections" om een nieuwe connectie aan te maken.
+
+In de "Connection Name" voer je de juiste container naam in: sparky_db
+
+De port verander je van 3306 naar 3307
+
+In de password veld voer je de wachtwoord in dat in het .env bestand staat (DB_PASSWORD)
+
+Controleer als laatst of de Docker-container actief is
+
+Klik tenslotte op "Test Connection" om te controleren of de verbinding succesvol is ingesteld.
+
 # Code documentatie Richtlijnen
 
 ## Doel
