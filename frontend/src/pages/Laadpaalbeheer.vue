@@ -1,4 +1,3 @@
-<!-- src/pages/Laadpaalbeheer.vue -->
 <template>
   <div>
     <Sidebar />
@@ -12,7 +11,6 @@
         <button @click="showAddModal = true">Laadpaal Toevoegen</button>
       </div>
 
-      <!-- Counters -->
       <div class="status-counters">
         <div>Totaal: {{ counters.total }}</div>
         <div>Online: {{ counters.online }}</div>
@@ -20,7 +18,6 @@
         <div>Onderhoud: {{ counters.maintenance }}</div>
       </div>
 
-      <!-- Table -->
       <table>
         <thead>
           <tr>
@@ -49,27 +46,21 @@
         </tbody>
       </table>
 
-      <!-- Add Modal -->
       <div v-if="showAddModal" class="modal">
         <div class="modal-content">
           <h2>Laadpaal Toevoegen</h2>
-
           <input v-model="form.name" placeholder="Naam" />
           <input v-model="form.location" placeholder="Locatie" />
-
           <button @click="addCharger">Toevoegen</button>
           <button @click="showAddModal=false">Annuleren</button>
         </div>
       </div>
 
-      <!-- Edit Modal -->
       <div v-if="showEditModal" class="modal">
         <div class="modal-content">
           <h2>Bewerken</h2>
-
           <input v-model="form.name" />
           <input v-model="form.location" />
-
           <button @click="updateCharger">Opslaan</button>
           <button @click="showEditModal=false">Annuleren</button>
         </div>
@@ -91,12 +82,12 @@ const selectedId = ref(null)
 
 const fetchChargers = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8000/get_chargers') // Nieuwe URL
+    const res = await fetch('http://127.0.0.1:8080/get_chargers') // Gefixt naar 8080
     if (!res.ok) throw new Error("Fout");
     chargers.value = await res.json()
   } catch (error) {
     console.error("Error:", error)
-    chargers.value = [] // Voorkomt de rode error!
+    chargers.value = []
   }
 }
 
@@ -110,14 +101,17 @@ const counters = computed(() => {
 })
 
 const addCharger = async () => {
-  await fetch('http://localhost:8000/chargers', {
-    method: 'POST',
-    body: JSON.stringify(form.value),
-    headers: { 'Content-Type': 'application/json' }
-  })
-
-  showAddModal.value = false
-  fetchChargers()
+  try {
+    await fetch('http://localhost:8080/chargers', { // Gefixt naar 8080
+      method: 'POST',
+      body: JSON.stringify(form.value),
+      headers: { 'Content-Type': 'application/json' }
+    })
+    showAddModal.value = false
+    fetchChargers()
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 const edit = (charger) => {
@@ -127,14 +121,17 @@ const edit = (charger) => {
 }
 
 const updateCharger = async () => {
-  await fetch(`http://localhost:8000/chargers/${selectedId.value}`, {
-    method: 'PUT',
-    body: JSON.stringify(form.value),
-    headers: { 'Content-Type': 'application/json' }
-  })
-
-  showEditModal.value = false
-  fetchChargers()
+  try {
+    await fetch(`http://localhost:8080/chargers/${selectedId.value}`, { // Gefixt naar 8080
+      method: 'PUT',
+      body: JSON.stringify(form.value),
+      headers: { 'Content-Type': 'application/json' }
+    })
+    showEditModal.value = false
+    fetchChargers()
+  } catch (error) {
+    console.error(error)
+  }
 }
 
 onMounted(fetchChargers)
