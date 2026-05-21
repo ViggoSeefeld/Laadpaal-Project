@@ -90,8 +90,14 @@ const form = ref({})
 const selectedId = ref(null)
 
 const fetchChargers = async () => {
-  const res = await fetch('http://localhost:8001/chargers')
-  chargers.value = await res.json()
+  try {
+    const res = await fetch('http://127.0.0.1:8000/get_chargers') // Nieuwe URL
+    if (!res.ok) throw new Error("Fout");
+    chargers.value = await res.json()
+  } catch (error) {
+    console.error("Error:", error)
+    chargers.value = [] // Voorkomt de rode error!
+  }
 }
 
 const counters = computed(() => {
@@ -104,7 +110,7 @@ const counters = computed(() => {
 })
 
 const addCharger = async () => {
-  await fetch('http://localhost:8001/chargers', {
+  await fetch('http://localhost:8000/chargers', {
     method: 'POST',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }
@@ -121,7 +127,7 @@ const edit = (charger) => {
 }
 
 const updateCharger = async () => {
-  await fetch(`http://localhost:8001/chargers/${selectedId.value}`, {
+  await fetch(`http://localhost:8000/chargers/${selectedId.value}`, {
     method: 'PUT',
     body: JSON.stringify(form.value),
     headers: { 'Content-Type': 'application/json' }

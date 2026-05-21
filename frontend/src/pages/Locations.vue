@@ -36,8 +36,22 @@ import Sidebar from '@/components/Sidebar.vue'
 const locations = ref([])
 
 const fetchLocations = async () => {
-  const res = await fetch('http://localhost:8001/locations')
-  locations.value = await res.json()
+  try {
+    // We roepen de nieuwe Python route aan
+    const res = await fetch('http://127.0.0.1:8000/get_locations')
+    
+    if (!res.ok) {
+      throw new Error("Netwerk respons was niet ok");
+    }
+    
+    locations.value = await res.json()
+    console.log("Locaties geladen:", locations.value)
+  } catch (error) {
+    console.error("Fout bij ophalen locaties:", error)
+    // Door de lijst leeg te laten in plaats van te crashen, 
+    // voorkom je het rode scherm van de dood.
+    locations.value = []
+  }
 }
 
 onMounted(fetchLocations)
