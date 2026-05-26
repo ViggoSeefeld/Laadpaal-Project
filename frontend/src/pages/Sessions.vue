@@ -47,7 +47,7 @@ const sessions = ref([])
 
 const fetchSessions = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8080/get_sessions') // Gefixt naar 8080
+    const res = await fetch('http://127.0.0.1:8000/get_sessions') // Gefixt naar 8000
     if (!res.ok) throw new Error("Backend error");
     sessions.value = await res.json()
   } catch (error) {

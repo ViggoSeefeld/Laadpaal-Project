@@ -60,7 +60,7 @@ const form = ref({ name: '', email: '' })
 
 const fetchUsers = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8080/get_users')
+    const res = await fetch('http://127.0.0.1:8000/get_users')
     if (!res.ok) throw new Error("Server fout")
     users.value = await res.json()
     console.log("Data opgehaald:", users.value)
@@ -79,7 +79,7 @@ const filteredUsers = computed(() => {
 
 const addUser = async () => {
   try {
-    await fetch('http://127.0.0.1:8080/get_users', {
+    await fetch('http://127.0.0.1:8000/get_users', {
       method: 'POST',
       body: JSON.stringify(form.value),
       headers: { 'Content-Type': 'application/json' }

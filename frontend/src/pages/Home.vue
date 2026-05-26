@@ -65,8 +65,8 @@ const selectedCharger = ref(null)
 
 const fetchEVBoxes = async () => {
   try {
-    // Aangepast naar poort 8080 en de juiste backend route /get_chargers
-    const res = await fetch('http://127.0.0.1:8080/get_chargers')
+    // Aangepast naar poort 8000 en de juiste backend route /get_chargers
+    const res = await fetch('http://127.0.0.1:8000/get_chargers')
     if (!res.ok) throw new Error("Server fout bij ophalen laadpalen")
     evboxes.value = await res.json()
   } catch (error) {
@@ -87,8 +87,8 @@ const confirmAction = (type) => {
 
 const executeAction = async () => {
   try {
-    // Let op: Ik heb poort 8080 toegevoegd, maar check later of deze /toggle/ route echt in je backend staat!
-    await fetch(`http://127.0.0.1:8080/toggle/${actionType.value}`, {
+    // Let op: Ik heb poort 8000 toegevoegd, maar check later of deze /toggle/ route echt in je backend staat!
+    await fetch(`http://127.0.0.1:8000/toggle/${actionType.value}`, {
       method: 'POST'
     })
     showModal.value = false
