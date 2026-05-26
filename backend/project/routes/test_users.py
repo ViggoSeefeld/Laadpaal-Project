@@ -1,6 +1,8 @@
 from unittest.mock import MagicMock, patch
 from users import get_users
 
+# Test if there is result of fake user date
+
 # patch: replace the real data with fake data
 @patch("project.routes.users.get_db")
 def test_get_users(mock_get_db):
@@ -31,7 +33,8 @@ def test_get_users(mock_get_db):
 
     # STEP 8: Check if result is correct
     # assert' means that you check if something is true.
-    # If the condition is true, the test continues,
+    # If the condition is true, then the results shows the data 
+    # of the fake users and so the test continues,
     # if its false, python raises an AssertionError.
     assert result == fake_users
 
@@ -42,3 +45,22 @@ def test_get_users(mock_get_db):
 
     # STEP 10: Check connection closed
     mock_conn.close.assert_called_once()
+
+# Test if there is empty ([]) result when there are no users
+
+# patch: replace the real data with fake data
+@patch("project.routes.users.get_db")
+def test_get_users_empty(mock_get_db):
+
+    mock_conn = MagicMock()
+    mock_cursor = MagicMock()
+
+    mock_conn.cursor.return_value = mock_cursor
+    mock_get_db.return_value = mock_conn
+
+    # No users returned
+    mock_cursor.fetchall.return_value = []
+
+    result = get_users()
+
+    assert result == []
