@@ -1,16 +1,26 @@
 from unittest.mock import MagicMock, patch
 from users import get_users
 
+# Cursor: A database object used to retrieve and manipulate data row by row,
+# rather than fetching an entire result set at once.
+
+# Cursor contains the most important database actions:
+# execute() = Run SQL
+# fetchall() = Get data
+# fetchone() = Get one row
+
 # Test if there is result of fake user date
 
 # patch: replace the real data with fake data
-@patch("project.routes.users.get_db")
+# patch the users namespace (NOT project.routes.users.get_db)
+@patch("users.get_db")
 def test_get_users(mock_get_db):
     
     # STEP 1: Create fake connection
     mock_conn = MagicMock()
 
     # STEP 2: Create fake cursor
+    # This pretends to be 'cursor' (see users.py)
     mock_cursor = MagicMock()
 
     # STEP 3: Tell connection to return fake cursor
@@ -39,6 +49,7 @@ def test_get_users(mock_get_db):
     assert result == fake_users
 
     # STEP 9: Check SQL Query
+    # This checks if the function execute the correct SQL Query exactly 1 time
     mock_cursor.execute.assert_called_once_with(
         "SELECT * FROM users"
     )
@@ -49,7 +60,8 @@ def test_get_users(mock_get_db):
 # Test if there is empty ([]) result when there are no users
 
 # patch: replace the real data with fake data
-@patch("project.routes.users.get_db")
+# patch the users namespace (NOT project.routes.users.get_db)
+@patch("users.get_db")
 def test_get_users_empty(mock_get_db):
 
     mock_conn = MagicMock()
