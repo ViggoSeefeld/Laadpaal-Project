@@ -1,0 +1,12 @@
+# Trigger pipeline on all branches
+trigger:
+  branches:
+    include:
+      - '*'
+
+# Trigger pipeline when doing PR to main and Development branch
+pr:
+  branches:
+    include:
+      - main
+      - Development
