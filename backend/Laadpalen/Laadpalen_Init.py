@@ -1,4 +1,3 @@
-import json
 import os
 from pathlib import Path
 from typing import List
@@ -44,15 +43,15 @@ def fetch_laadpalen() -> List[Laadpaal]:
         return []
 
 
-def load_laadpalen_from_database() -> List[Laadpaal]:
-    """Load laadpalen from the database EVBoxes table"""
+def load_laadpalen_from_database() -> dict:
+    """Load laadpalen from the database EVBoxes table, indexed by serial number"""
     try:
         connection = get_db_connection()
         with connection.cursor() as cursor:
             cursor.execute("SELECT * FROM EVBoxes")
             rows = cursor.fetchall()
         
-        laadpalen = []
+        laadpalen = {}
         for row in rows:
             # Map database fields to Laadpaal attributes
             laadpaal = Laadpaal(
@@ -62,22 +61,49 @@ def load_laadpalen_from_database() -> List[Laadpaal]:
                 firmwareVersion=row['softwareVersion'],
                 # Add other mappings as needed
             )
-            laadpalen.append(laadpaal)
+            laadpalen[row['serialNumber']] = laadpaal
         
         return laadpalen
     except pymysql.Error as e:
         print(f"Error loading from database: {e}")
-        return []
+        return {}
     finally:
         if 'connection' in locals():
             connection.close()
 
 
-def merge_laadpalen(existing: List[Laadpaal], fetched: List[Laadpaal]) -> List[Laadpaal]:
-    unique_records = {}
-    for paal in existing + fetched:
-        unique_records[paal.serial] = paal
-    return list(unique_records.values())
+def compare_and_update_laadpalen(db_laadpalen: dict, service_laadpalen: List[Laadpaal]) -> List[Laadpaal]:
+    """Compare database laadpalen with service data and update where necessary"""
+    merged = {}
+    
+    # Start with database records
+    merged.update(db_laadpalen)
+    
+    # Compare with service data and update/add
+    for service_paal in service_laadpalen:
+        if service_paal.serial in merged:
+            # Update existing record with service data
+            db_paal = merged[service_paal.serial]
+            # Update fields that may have changed
+            db_paal.status = service_paal.status
+            db_paal.firmwareVersion = service_paal.firmwareVersion or db_paal.firmwareVersion
+            db_paal.hardwareVersion = service_paal.hardwareVersion or db_paal.hardwareVersion
+            db_paal.isCharging = service_paal.isCharging
+            db_paal.isLocked = service_paal.isLocked
+            db_paal.chassisTemperature = service_paal.chassisTemperature
+            db_paal.socketTemperature = service_paal.socketTemperature
+            db_paal.ledColor = service_paal.ledColor
+            db_paal.ledBrightness = service_paal.ledBrightness
+            db_paal.autoStart = service_paal.autoStart
+            db_paal.remoteStart = service_paal.remoteStart
+            db_paal.updatedAt = service_paal.updatedAt
+            print(f"Updated: {service_paal.serial}")
+        else:
+            # Add new record from service
+            merged[service_paal.serial] = service_paal
+            print(f"Added new: {service_paal.serial}")
+    
+    return list(merged.values())
 
 
 def save_laadpalen_to_database(laadpalen: List[Laadpaal]) -> None:
@@ -85,18 +111,14 @@ def save_laadpalen_to_database(laadpalen: List[Laadpaal]) -> None:
     try:
         connection = get_db_connection()
         with connection.cursor() as cursor:
-            # Clear existing data (optional, or use UPSERT)
-            cursor.execute("DELETE FROM EVBoxes")
-            
             for paal in laadpalen:
                 cursor.execute("""
-                    INSERT INTO EVBoxes (locationID, serialNumber, softwareVersion, status)
-                    VALUES (%s, %s, %s, %s)
+                    INSERT INTO EVBoxes (serialNumber, softwareVersion, status)
+                    VALUES (%s, %s, %s)
                     ON DUPLICATE KEY UPDATE
                         softwareVersion = VALUES(softwareVersion),
                         status = VALUES(status)
                 """, (
-                    1,  # Default locationID, adjust as needed
                     paal.serial,
                     paal.firmwareVersion or paal.hardwareVersion or 'Unknown',
                     paal.status
@@ -114,7 +136,7 @@ def save_laadpalen_to_database(laadpalen: List[Laadpaal]) -> None:
 if __name__ == "__main__":
     database_laadpalen = load_laadpalen_from_database()
     localhost_laadpalen = fetch_laadpalen()
-    laadpalen = merge_laadpalen(database_laadpalen, localhost_laadpalen)
+    laadpalen = compare_and_update_laadpalen(database_laadpalen, localhost_laadpalen)
     save_laadpalen_to_database(laadpalen)
     for paal in laadpalen:
         print(f"\n=== Laadpaal {paal.serial} ===")
