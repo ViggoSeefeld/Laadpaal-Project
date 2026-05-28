@@ -19,11 +19,11 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="charger in chargers" :key="charger.id">
-            <td>{{ charger.id }}</td>
-            <td>{{ charger.location }}</td>
-            <td>{{ charger.status }}</td>
-            <td>{{ charger.lastSession }}</td>
+          <tr v-for="evbox in evboxes" :key="evbox.id">
+            <td>{{ evbox.EVBOXID }}</td>
+            <td>{{ evbox.locationName }}</td>
+            <td>{{ evbox.status }}</td>
+            <td>{{ evbox.sessionEnd }}</td>
           </tr>
         </tbody>
       </table>
@@ -56,15 +56,15 @@ import DateFilter from '@/components/DateFilter.vue'
 import DashboardMetrics from '@/components/DashboardMetrics.vue'
 import EVBoxModal from '@/components/EVBoxModal.vue'
 
-const chargers = ref([])
+const evboxes = ref([])
 const showModal = ref(false)
 const confirmMessage = ref('')
 const actionType = ref(null)
 const selectedCharger = ref(null)
 
-const fetchChargers = async () => {
-  // const res = await fetch('http://localhost:8001/chargers')
-  // chargers.value = await res.json()
+const fetchEVBoxes = async () => {
+  const res = await fetch('http://127.0.0.1:8000/evboxes')
+  evboxes.value = await res.json()
 }
 
 const confirmAction = (type) => {
@@ -78,16 +78,16 @@ const confirmAction = (type) => {
 }
 
 const executeAction = async () => {
-  await fetch(`http://localhost:8001/toggle/${actionType.value}`, {
+  await fetch(`http://127.0.0.1:8000/toggle/${actionType.value}`, {
     method: 'POST'
   })
   showModal.value = false
-  fetchChargers()
+  fetchEVBoxes()
 }
 
 const closeModal = () => {
   showModal.value = false
 }
 
-onMounted(fetchChargers)
+onMounted(fetchEVBoxes)
 </script>
