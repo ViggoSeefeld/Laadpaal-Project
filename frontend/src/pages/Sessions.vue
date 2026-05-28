@@ -1,4 +1,3 @@
-<!-- src/pages/Sessions.vue -->
 <template>
   <div>
     <Sidebar />
@@ -48,12 +47,12 @@ const sessions = ref([])
 
 const fetchSessions = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8000/get_sessions')
+    const res = await fetch('http://127.0.0.1:8000/get_sessions') // Gefixt naar 8000
     if (!res.ok) throw new Error("Backend error");
     sessions.value = await res.json()
   } catch (error) {
     console.error("Sessies laden mislukt:", error)
-    sessions.value = [] // Hiermee voorkom je het rode scherm!
+    sessions.value = [] // Geen rode schermen meer
   }
 }
 

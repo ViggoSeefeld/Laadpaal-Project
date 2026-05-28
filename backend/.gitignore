@@ -1,0 +1,15 @@
+# Negeer lokale configuraties en geheime wachtwoorden
+.env
+
+# Negeer loodzware mappen met externe downloads (wordt lokaal gegenereerd via 'npm install').
+node_modules/
+dist/
+
+# Negeer de lokale virtuele omgeving met Python-packages (wordt lokaal gegenereerd via 'requirements.txt').
+venv/
+.venv/
+env/
+
+# Negeer tijdelijke cache-bestanden die Python lokaal aanmaakt voor prestaties (systeemafhankelijk).
+__pycache__/
+*.pyc
