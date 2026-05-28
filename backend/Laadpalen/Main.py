@@ -1,10 +1,10 @@
 import time
-from Laadpalen_Init import run_init
+#from Laadpalen_Init import run_init
 from Updates import run_updates
 
 if __name__ == "__main__":
     # Run initialization once
-    run_init()
+    #run_init()
     
     # Run updates constantly
     while True:

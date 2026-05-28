@@ -1,9 +1,22 @@
 import json
+import os
 from pathlib import Path
-
-import requests
 from typing import List
+
+import pymysql
+import requests
 from Laadpaal import Laadpaal
+
+
+def get_db_connection():
+    return pymysql.connect(
+        host=os.getenv('DB_HOST', 'localhost'),
+        user=os.getenv('DB_USER', 'root'),
+        password=os.getenv('DB_PASSWORD', 'password'),
+        database=os.getenv('DB_NAME', 'evbox_manager'),
+        port=int(os.getenv('DB_PORT', 3306)),
+        cursorclass=pymysql.cursors.DictCursor
+    )
 
 
 def fetch_laadpalen() -> List[Laadpaal]:
@@ -31,24 +44,33 @@ def fetch_laadpalen() -> List[Laadpaal]:
         return []
 
 
-def load_laadpalen_from_database(filename: str = 'laadpalen.json') -> List[Laadpaal]:
-    database_dir = Path(__file__).resolve().parents[2] / 'database'
-    output_file = database_dir / filename
-    if not output_file.exists():
-        return []
-
+def load_laadpalen_from_database() -> List[Laadpaal]:
+    """Load laadpalen from the database EVBoxes table"""
     try:
-        with output_file.open('r', encoding='utf-8') as f:
-            records = json.load(f)
-    except (json.JSONDecodeError, OSError) as e:
-        print(f"Warning: could not read existing database file: {e}")
+        connection = get_db_connection()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT * FROM EVBoxes")
+            rows = cursor.fetchall()
+        
+        laadpalen = []
+        for row in rows:
+            # Map database fields to Laadpaal attributes
+            laadpaal = Laadpaal(
+                id=row['EVBOXID'],
+                serial=row['serialNumber'],
+                status=row['status'],
+                firmwareVersion=row['softwareVersion'],
+                # Add other mappings as needed
+            )
+            laadpalen.append(laadpaal)
+        
+        return laadpalen
+    except pymysql.Error as e:
+        print(f"Error loading from database: {e}")
         return []
-
-    laadpalen = []
-    for record in records:
-        if isinstance(record, dict):
-            laadpalen.append(Laadpaal.from_dict(record))
-    return laadpalen
+    finally:
+        if 'connection' in locals():
+            connection.close()
 
 
 def merge_laadpalen(existing: List[Laadpaal], fetched: List[Laadpaal]) -> List[Laadpaal]:
@@ -58,15 +80,35 @@ def merge_laadpalen(existing: List[Laadpaal], fetched: List[Laadpaal]) -> List[L
     return list(unique_records.values())
 
 
-def save_laadpalen_to_database(laadpalen: List[Laadpaal], filename: str = 'laadpalen.json') -> None:
-    database_dir = Path(__file__).resolve().parents[2] / 'database'
-    database_dir.mkdir(parents=True, exist_ok=True)
-    output_file = database_dir / filename
-
-    with output_file.open('w', encoding='utf-8') as f:
-        json.dump([paal.to_dict() for paal in laadpalen], f, ensure_ascii=False, indent=2)
-
-    print(f"Saved {len(laadpalen)} unique Laadpaal instances to {output_file}")
+def save_laadpalen_to_database(laadpalen: List[Laadpaal]) -> None:
+    """Save laadpalen to the database EVBoxes table"""
+    try:
+        connection = get_db_connection()
+        with connection.cursor() as cursor:
+            # Clear existing data (optional, or use UPSERT)
+            cursor.execute("DELETE FROM EVBoxes")
+            
+            for paal in laadpalen:
+                cursor.execute("""
+                    INSERT INTO EVBoxes (locationID, serialNumber, softwareVersion, status)
+                    VALUES (%s, %s, %s, %s)
+                    ON DUPLICATE KEY UPDATE
+                        softwareVersion = VALUES(softwareVersion),
+                        status = VALUES(status)
+                """, (
+                    1,  # Default locationID, adjust as needed
+                    paal.serial,
+                    paal.firmwareVersion or paal.hardwareVersion or 'Unknown',
+                    paal.status
+                ))
+        
+        connection.commit()
+        print(f"Saved {len(laadpalen)} Laadpaal instances to database")
+    except pymysql.Error as e:
+        print(f"Error saving to database: {e}")
+    finally:
+        if 'connection' in locals():
+            connection.close()
 
 
 if __name__ == "__main__":

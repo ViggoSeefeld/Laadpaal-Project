@@ -1,7 +1,15 @@
 import requests
-from backend.Laadpalen import Laadpaal
+import mysql.connector
 
 def run_updates():
+    conn = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="",
+        database="laadpaal"
+    )
+    cursor = conn.cursor(dictionary=True)
+
     response = requests.get('http://localhost:5000/api/chargers')
     if response.status_code != 200:
         print("Failed to fetch data")
@@ -9,27 +17,22 @@ def run_updates():
 
     data = response.json()
     incoming_chargers = {item['serial']: item for item in data}
-    existing_chargers = {Laadpaal.serial: laadpaal for laadpaal in Laadpaal.query.all()}
 
-    # Check all current instances first and update only when values changed
-    for charger_id, charger in existing_chargers.items():
-        item = incoming_chargers.get(charger_id)
-        if not item:
-            continue
-
-        changed = False
-        for key, value in item.items():
-            if hasattr(charger, key):
-                current_value = getattr(charger, key)
-                if current_value != value:
-                    setattr(charger, key, value)
-                    changed = True
-        if changed:
-            db.session.add(charger)
+    cursor.execute("SELECT * FROM Laadpalen")
+    existing_rows = cursor.fetchall()
+    existing_chargers = {row['serial']: row for row in existing_rows}
 
     for item_id, item in incoming_chargers.items():
-        if item_id not in existing_chargers:
-            new_charger = Charger(**item)
-            db.session.add(new_charger)
+        if item_id in existing_chargers:
+            # update
+            update_sql = "UPDATE Laadpalen SET " + ", ".join(f"{k}=%s" for k in item.keys() if k != 'serial') + " WHERE serial=%s"
+            values = [item[k] for k in item.keys() if k != 'serial'] + [item_id]
+            cursor.execute(update_sql, values)
+        else:
+            # insert
+            insert_sql = "INSERT INTO Laadpalen (" + ", ".join(item.keys()) + ") VALUES (" + ", ".join("%s" for _ in item) + ")"
+            cursor.execute(insert_sql, list(item.values()))
 
-    db.session.commit()
+    conn.commit()
+    cursor.close()
+    conn.close()

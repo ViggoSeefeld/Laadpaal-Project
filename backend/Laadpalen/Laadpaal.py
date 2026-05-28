@@ -94,27 +94,3 @@ class Laadpaal:
         }
     
     # Getters (kept for backward compatibility)
-    def get_id(self):
-        return self.id
-    
-    def get_location(self):
-        return self.location
-    
-    def get_status(self):
-        return self.status
-    
-    def get_power_output(self):
-        return self.power_output
-    
-    # Setters (kept for backward compatibility)
-    def set_id(self, id):
-        self.id = id
-    
-    def set_location(self, location):
-        self.location = location
-    
-    def set_status(self, status):
-        self.status = status
-    
-    def set_power_output(self, power_output):
-        self.power_output = power_output
