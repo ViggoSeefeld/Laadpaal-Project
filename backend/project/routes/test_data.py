@@ -2,8 +2,6 @@ from fastapi import APIRouter
 
 router = APIRouter()
 
-# --- HIER VOEG JE DE DATA ROUTES TOE ---
-
 @router.get("/get_users")
 def get_users():
     return [
@@ -11,23 +9,76 @@ def get_users():
         {"id": 2, "name": "Test Gebruiker", "email": "test@weerstand.nl", "phone": "0687654321", "pass": "PAS999", "status": "Inactief"}
     ]
 
-@router.get("/get_sessions")
-def get_sessions():
-    return [
-        {"id": 1, "datum": "2024-05-20", "tijd": "14:30", "verbruik": "12.5 kWh", "kosten": "€4,50"},
-        {"id": 2, "datum": "2024-05-21", "tijd": "09:15", "verbruik": "8.2 kWh", "kosten": "€2,95"}
-    ]
-
 @router.get("/get_chargers")
 def get_chargers():
     return [
-        {"id": 1, "locatie": "Parkeerplaats Noord", "status": "Online", "vermogen": "22kW"},
-        {"id": 2, "locatie": "Ingang Zuid", "status": "Offline", "vermogen": "11kW"}
+        {
+            "id": 1, 
+            "name": "Paal 01 - Snellader", 
+            "location": "Parkeerplaats Noord", 
+            "status": "on", 
+            "power": "50kW", 
+            "price": "€0,65/kWh", 
+            "usage": "340 kWh"
+        },
+        {
+            "id": 2, 
+            "name": "Paal 02 - Normaal", 
+            "location": "Ingang Zuid", 
+            "status": "off", 
+            "power": "11kW", 
+            "price": "€0,35/kWh", 
+            "usage": "0 kWh"
+        },
+        {
+            "id": 3, 
+            "name": "Paal 03 - Normaal", 
+            "location": "Bezoekers", 
+            "status": "ond", 
+            "power": "22kW", 
+            "price": "€0,35/kWh", 
+            "usage": "120 kWh"
+        }
+    ]
+
+@router.get("/get_sessions")
+def get_sessions():
+    return [
+        {
+            "id": 1, 
+            "charger": "Paal 01 - Snellader", 
+            "location": "Parkeerplaats Noord", 
+            "user": "Roland Admin", 
+            "start": "2024-05-20 14:30", 
+            "end": "2024-05-20 15:45", 
+            "kwh": "12.5", 
+            "status": "Voltooid"
+        },
+        {
+            "id": 2, 
+            "charger": "Paal 02 - Normaal", 
+            "location": "Ingang Zuid", 
+            "user": "Test Gebruiker", 
+            "start": "2024-05-21 09:15", 
+            "end": "2024-05-21 11:30", 
+            "kwh": "8.2", 
+            "status": "Actief"
+        }
     ]
 
 @router.get("/get_locations")
 def get_locations():
     return [
-        {"id": 1, "naam": "Hoofdkantoor", "adres": "Stationsplein 1", "stad": "Utrecht"},
-        {"id": 2, "naam": "Magazijn", "adres": "Industrieweg 45", "stad": "Amersfoort"}
+        {
+            "id": 1, 
+            "name": "Hoofdkantoor", 
+            "address": "Stationsplein 1", 
+            "city": "Utrecht"
+        },
+        {
+            "id": 2, 
+            "name": "Magazijn", 
+            "address": "Industrieweg 45", 
+            "city": "Amersfoort"
+        }
     ]
