@@ -13,8 +13,8 @@ Start de development server
 npm run dev
 
 Open de applicatie in je browser
-Vue draait op port 8000:
-http://localhost:8000
+Vue draait op port 8080:
+http://localhost:8080
 
 # Backend starten (FastAPI met Uvicorn)
 
