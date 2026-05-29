@@ -1,5 +1,5 @@
 from unittest.mock import MagicMock, patch
-from users import get_users
+from project.routes.users import get_users
 
 # Cursor: A database object used to retrieve and manipulate data row by row,
 # rather than fetching an entire result set at once.
@@ -9,11 +9,13 @@ from users import get_users
 # fetchall() = Get data
 # fetchone() = Get one row
 
-# Test if there is result of fake user date
+
+
+# Verify if there is result of fake user data
 
 # patch: replace the real data with fake data
 # patch the users namespace (NOT project.routes.users.get_db)
-@patch("users.get_db")
+@patch("project.routes.users.get_db")
 def test_get_users(mock_get_db):
     
     # STEP 1: Create fake connection
@@ -57,11 +59,13 @@ def test_get_users(mock_get_db):
     # STEP 10: Check connection closed
     mock_conn.close.assert_called_once()
 
-# Test if there is empty ([]) result when there are no users
+
+
+# Verify if there is empty ([]) result when there are no users
 
 # patch: replace the real data with fake data
 # patch the users namespace (NOT project.routes.users.get_db)
-@patch("users.get_db")
+@patch("project.routes.users.get_db")
 def test_get_users_empty(mock_get_db):
 
     mock_conn = MagicMock()
