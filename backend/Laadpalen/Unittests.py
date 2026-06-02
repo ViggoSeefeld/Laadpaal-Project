@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 from unittest.mock import patch, mock_open, MagicMock
 
-import pytest
-import requests
+#import pytest
+#import requests
 
 from laadpaal_service import (
     fetch_laadpalen,

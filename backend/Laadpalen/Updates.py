@@ -1,5 +1,9 @@
-import requests
 import mysql.connector
+
+try:
+    from laadpaal_service import get_chargers
+except ImportError:
+    from laadpaal_service import get_chargers
 
 def run_updates():
     conn = mysql.connector.connect(
@@ -10,12 +14,16 @@ def run_updates():
     )
     cursor = conn.cursor(dictionary=True)
 
-    response = requests.get('http://localhost:5000/api/chargers')
-    if response.status_code != 200:
-        print("Failed to fetch data")
+    try:
+        data = get_chargers()
+    except Exception as e:
+        print("Failed to fetch data from laadpaal service:", e)
         return
 
-    data = response.json()
+    if not isinstance(data, list):
+        print("Unexpected data format from laadpaal service")
+        return
+
     incoming_chargers = {item['serial']: item for item in data}
 
     cursor.execute("SELECT * FROM Laadpalen")

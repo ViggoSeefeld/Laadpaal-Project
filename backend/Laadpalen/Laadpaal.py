@@ -93,4 +93,3 @@ class Laadpaal:
             'power_output': getattr(self, 'power_output', None)
         }
     
-    # Getters (kept for backward compatibility)
