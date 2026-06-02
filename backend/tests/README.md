@@ -11,4 +11,4 @@ Om de methode correct te importeren vanuit de routes folder, moet je eerst proje
 ```bash
 from project.routes.evboxes import get_evboxes.
 ```
-![Pytest voorbeeld](backend/pytest_example.png)
+![Pytest voorbeeld](../pytest_example.png)
