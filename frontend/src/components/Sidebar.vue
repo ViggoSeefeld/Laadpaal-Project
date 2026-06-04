@@ -29,7 +29,19 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 
-const user = ref({ name: '', role: '' })
+const user = ref({
+  name: '',
+  role: ''
+})
+
+onMounted(() => {
+
+  user.value.name =
+    localStorage.getItem('user_name') || 'Gebruiker'
+
+  user.value.role =
+    localStorage.getItem('user_role') || ''
+})
 
 // Centrale lijst met alle functies (makkelijk uit te breiden!)
 const navigationPages = [
@@ -60,7 +72,8 @@ const loadUserData = () => {
     if (decoded) {
       // Hier kun je eventueel nog een fetch doen naar je backend
       // Voor nu vullen we de naam uit het token (als die erin staat)
-      user.value.name = decoded.sub || 'Gebruiker' 
+      user.value.name =
+  localStorage.getItem('user_name') || 'Gebruiker'
       user.value.role = decoded.role || 'user'
     }
   }
