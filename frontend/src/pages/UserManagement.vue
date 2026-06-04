@@ -19,9 +19,10 @@
         </thead>
         <tbody>
           <tr v-for="user in filteredUsers" :key="user.id">
-            <td>{{ user.name }}</td>
+            <td>{{ user.firstName }}</td>
             <td>{{ user.email }}</td>
-            <td>{{ user.phone }}</td>
+            <td>{{ user.phonenumber }}</td>
+            <td>{{ user.pass }}</td>
             <td>{{ user.pass }}</td>
             <td>{{ user.status }}</td>
           </tr>
