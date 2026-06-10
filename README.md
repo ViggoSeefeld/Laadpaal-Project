@@ -16,7 +16,7 @@ Open de applicatie in je browser
 Vue draait op port 8080:
 http://localhost:8080
 
-# Backend starten (FastAPI met Uvicorn)
+# Backend starten (FastAPI)
 
 Volg de onderstaande stappen om de FastAPI-backend op te starten.
 
@@ -34,10 +34,11 @@ Mac/Linux:
 source venv/bin/activate
 
 Installeer dependencies:
+(Alleen nodig de eerste keer)
 python -m pip install -r requirements.txt
 
 Start de FastAPI server
-uvicorn project.main:app --reload
+python -m project.main
 
 # Gebruik van een database met MySQL Workbench
 
