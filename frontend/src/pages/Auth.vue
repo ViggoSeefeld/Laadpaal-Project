@@ -5,7 +5,7 @@
 
     <div class="form-header">
       <div class="logo-container">
-        ⚡
+        
         <div class="form-title">
           {{ isLogin ? 'Login' : 'Register' }}
         </div>
@@ -83,6 +83,13 @@
         placeholder="Herhaal wachtwoord"
         required
       />
+      <p v-if="registerError" class="error-message">
+  {{ registerError }}
+</p>
+
+<p v-if="registerSuccess" class="success-message">
+  {{ registerSuccess }}
+</p>
 
       <button>
         Sign Up
@@ -110,6 +117,9 @@ const isLogin = ref(true)
 
 const loginError = ref('')
 
+const registerError = ref('')
+const registerSuccess = ref('')
+
 const loginForm = ref({
   email: '',
   password: ''
@@ -124,7 +134,7 @@ const registerForm = ref({
 })
 
 
-// 🔐 LOGIN
+//LOGIN
 const login = async () => {
 
   try {
@@ -146,6 +156,10 @@ const login = async () => {
 
       // JWT token opslaan
       localStorage.setItem('user_token', data.token)
+      localStorage.setItem(
+  'user_name',
+  `${data.firstName} ${data.lastName}`
+)
 
       // redirect naar homepage
       router.push('/')
@@ -165,20 +179,92 @@ const login = async () => {
 }
 
 
-// 📝 REGISTER
+// REGISTER
 const register = async () => {
 
-  await fetch('http://127.0.0.1:8000/register', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(registerForm.value)
-  })
+  registerError.value = ''
+  registerSuccess.value = ''
 
-  // terug naar login scherm
-  isLogin.value = true
+const allowedDomains = [
+  "gmail.com",
+  "outlook.com",
+  "hotmail.com",
+  "yahoo.com",
+  "student.han.nl"
+]
+
+const domain =
+  registerForm.value.email.split("@")[1]
+
+if (!allowedDomains.includes(domain)) {
+
+  registerError.value =
+    'Gebruik een geldig e-mailadres'
+
+  return
 }
+
+  //wachtwoord lengte
+  if (registerForm.value.password.length < 12) {
+
+    registerError.value =
+      'Wachtwoord moet minimaal 12 tekens bevatten'
+
+    return
+  }
+
+  //wachtwoorden vergelijken
+  if (
+    registerForm.value.password !==
+    registerForm.value.confirmPassword
+  ) {
+
+    registerError.value =
+      'Wachtwoorden komen niet overeen'
+
+    return
+  }
+
+  try {
+
+    const res = await fetch(
+      'http://127.0.0.1:8000/register',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(registerForm.value)
+      }
+    )
+
+    const data = await res.json()
+
+    if (data.success) {
+
+      registerSuccess.value =
+        'Account succesvol aangemaakt!'
+
+      // terug naar login
+      isLogin.value = true
+
+    } else {
+
+      registerError.value =
+        data.message
+
+    }
+
+  } catch (error) {
+
+    registerError.value =
+      'Backend niet bereikbaar'
+
+  }
+}
+
+
+
 </script>
 
 <style scoped>
@@ -192,5 +278,9 @@ const register = async () => {
 .error {
   border: 1px solid red;
 }
-
+.success-message {
+  color: green;
+  font-size: 14px;
+  margin-top: 5px;
+}
 </style>
