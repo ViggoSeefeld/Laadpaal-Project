@@ -82,7 +82,7 @@ const selectedId = ref(null)
 
 const fetchChargers = async () => {
   try {
-    const res = await fetch('http://127.0.0.1:8000/get_chargers') // Gefixt naar 8000
+    const res = await fetch('http://localhost:8000/get_chargers') // Gefixt naar 8000
     if (!res.ok) throw new Error("Fout");
     chargers.value = await res.json()
   } catch (error) {
@@ -102,7 +102,7 @@ const counters = computed(() => {
 
 const addCharger = async () => {
   try {
-    await fetch('http://localhost:8000/chargers', { // Gefixt naar 8000
+    await fetch('http://localhost:8000/get_chargers', { // Gefixt naar 8000
       method: 'POST',
       body: JSON.stringify(form.value),
       headers: { 'Content-Type': 'application/json' }
@@ -122,7 +122,7 @@ const edit = (charger) => {
 
 const updateCharger = async () => {
   try {
-    await fetch(`http://localhost:8000/chargers/${selectedId.value}`, { // Gefixt naar 8000
+    await fetch(`http://localhost:8000/get_chargers/${selectedId.value}`, { // Gefixt naar 8000
       method: 'PUT',
       body: JSON.stringify(form.value),
       headers: { 'Content-Type': 'application/json' }
